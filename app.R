@@ -289,7 +289,7 @@ server <- function(input, output, session) {
     }
 
     if (identical(item$type, "tear") &&
-        (is.null(item$clock) || is.null(item$eccentricity))) {
+      (is.null(item$clock) || is.null(item$eccentricity))) {
       return(objects)
     }
 
@@ -745,7 +745,7 @@ server <- function(input, output, session) {
         show_controls = FALSE
       ) |>
         charToRaw() |>
-        rsvg::rsvg_png(file = file, width = 400, height = 400)
+        rsvg::rsvg_png(file = file, width = 1200, height = 1200)
       # writeLines(con = file)
     }
   )

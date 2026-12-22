@@ -67,7 +67,7 @@ lattice <- function(obj, parent) {
       fill = "none",
       stroke = "black",
       `stroke-width` = "2",
-      opacity = "0.8"
+      opacity = "0.4"
     )
   }
 
@@ -86,7 +86,7 @@ lattice <- function(obj, parent) {
       `font-family` = "sans-serif",
       `font-size` = "20",
       `text-anchor` = "middle",
-      opacity = "0.8",
+      opacity = "0.4",
       transform = glue::glue("rotate({clock * 30} 200 200) translate(0 -{eccentricity})")
     )
   }
