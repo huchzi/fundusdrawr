@@ -1,3 +1,48 @@
+#' Draw laser lesions
+#'
+#' Adds laser lesions to a fundus drawing, each shown as a green "L". Usually
+#' called by [fundus_image()] for objects with `type = "laser"`.
+#'
+#' @param obj A list describing one or more laser lesions:
+#'   * `type`: `"laser"`.
+#'   * `clock`, `eccentricity`: position of a single lesion in clock hours
+#'     (12 is at the top) and distance from the centre in SVG units.
+#'     `eccentricity` defaults to 95 (equator) with a warning.
+#'   * `path`: for several lesions, a data frame with one row per lesion and
+#'     the columns `clock` and `eccentricity`, or `cx` and `cy` (SVG
+#'     coordinates). If given, `clock` and `eccentricity` above are ignored.
+#' @param parent The xml2 node to which the lesions are added (modified in
+#'   place).
+#' @return `parent`, invisibly.
+#' @examples
+#' lesions <- data.frame(clock = c(1, 1.5, 2), eccentricity = 110)
+#' svg <- fundus_image("OD", list(list(type = "laser", path = lesions)))
+#' @export
+laser <- function(obj, parent) {
+  path <- laser_path(obj)
+
+  if (nrow(path) == 0) {
+    return(invisible(parent))
+  }
+
+  for (i in seq_len(nrow(path))) {
+    xml2::xml_add_child(parent,
+      "text",
+      "L",
+      x = as.character(path$cx[i]),
+      y = as.character(path$cy[i]),
+      fill = "darkgreen",
+      `font-family` = "sans-serif",
+      `font-weight` = "bold",
+      `font-size` = "14",
+      `text-anchor` = "middle",
+      `dominant-baseline` = "middle"
+    )
+  }
+
+  invisible(parent)
+}
+
 laser_path <- function(obj) {
   if (!is.null(obj$path)) {
     path <- obj$path
@@ -59,29 +104,4 @@ laser_path <- function(obj) {
     clock = clock,
     eccentricity = eccentricity
   )
-}
-
-laser <- function(obj, parent) {
-  path <- laser_path(obj)
-
-  if (nrow(path) == 0) {
-    return(invisible(parent))
-  }
-
-  for (i in seq_len(nrow(path))) {
-    xml2::xml_add_child(parent,
-      "text",
-      "L",
-      x = as.character(path$cx[i]),
-      y = as.character(path$cy[i]),
-      fill = "darkgreen",
-      `font-family` = "sans-serif",
-      `font-weight` = "bold",
-      `font-size` = "14",
-      `text-anchor` = "middle",
-      `dominant-baseline` = "middle"
-    )
-  }
-
-  invisible(parent)
 }

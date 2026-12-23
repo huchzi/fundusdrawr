@@ -1,13 +1,23 @@
-form_obj <- data.frame(
-  n = 1:4,
-  clock = c(10.5, 1.5, 4.5, 7.5),
-  ecc = rep(50, 4)
-)
-
-clock_to_rad <- function(clock) {
-  (clock %% 12) * 30 * pi / 180
-}
-
+#' Draw a retinal detachment
+#'
+#' Adds a retinal detachment to a fundus drawing, shown as a closed, smoothed
+#' blue area. Usually called by [fundus_image()] for objects with
+#' `type = "detachment"`.
+#'
+#' @param obj A list describing the detachment:
+#'   * `type`: `"detachment"`.
+#'   * `path`: a data frame with one row per boundary point and the columns
+#'     `cx` and `cy`, in this order (SVG coordinates, centre at 200/200, `cy`
+#'     increases downwards). At least 3 points are needed for an area. The
+#'     points shape the curve, but it does not pass exactly through them.
+#' @param radius,clip Currently not used.
+#' @param parent The xml2 node to which the detachment is added (modified in
+#'   place). Must contain a group with the id `"detachments"`.
+#' @examples
+#' # superotemporal detachment in a right eye
+#' boundary <- data.frame(cx = c(200, 60, 20, 180), cy = c(10, 40, 200, 180))
+#' svg <- fundus_image("OD", list(list(type = "detachment", path = boundary)))
+#' @export
 detachment <- function(obj, radius = 10, clip = TRUE, parent) {
   item <- obj$path
   if (!is.data.frame(item)) {
@@ -98,4 +108,15 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
     `fill-opacity` = "1",
     `stroke-linejoin` = "round"
   )
+}
+
+# Helper functions --------------------------------------------------------
+form_obj <- data.frame(
+  n = 1:4,
+  clock = c(10.5, 1.5, 4.5, 7.5),
+  ecc = rep(50, 4)
+)
+
+clock_to_rad <- function(clock) {
+  (clock %% 12) * 30 * pi / 180
 }

@@ -1,3 +1,22 @@
+#' Draw lattice degeneration
+#'
+#' Adds an area of lattice degeneration to a fundus drawing, shown as a curved
+#' band filled with "X" marks. Usually called by [fundus_image()] for objects
+#' with `type = "lattice"`.
+#'
+#' @param obj A list describing the lattice degeneration:
+#'   * `type`: `"lattice"`.
+#'   * `from`, `to`: start and end in clock hours, 12 is at the top. The band
+#'     runs clockwise from `from` to `to`, also across 12. Required. If both
+#'     are equal, a full ring is drawn.
+#'   * `eccentricity`: distance of the band from the centre in SVG units.
+#'     Defaults to 95 (equator) with a warning.
+#' @param parent The xml2 node to which the band is added (modified in place).
+#' @return `parent`, invisibly.
+#' @examples
+#' lattice1 <- list(type = "lattice", from = 11, to = 2, eccentricity = 95)
+#' svg <- fundus_image("OD", list(lattice1))
+#' @export
 lattice <- function(obj, parent) {
   if (is.null(obj$from) || is.null(obj$to)) {
     stop("Lattice requires 'from' and 'to'.")

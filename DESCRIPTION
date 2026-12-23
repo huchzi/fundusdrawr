@@ -1,6 +1,6 @@
 Package: fundusdrawr
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Create Ophthalmologic Fundus Drawings
 Version: 0.1.0
 Authors@R: c(
     person(
@@ -9,8 +9,10 @@ Authors@R: c(
       role = c("aut", "cre")
     )
   )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
+Description: Describes retinal findings such as tears, round holes, lattice
+    degeneration, laser lesions, detachments and encircling bands as simple
+    lists and renders them as standardised fundus drawings in SVG format.
+    Includes a Shiny app for entering findings interactively.
 License: What license is it under?
 Encoding: UTF-8
 LazyData: true
@@ -32,3 +34,5 @@ Imports:
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

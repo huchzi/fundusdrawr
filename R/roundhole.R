@@ -1,6 +1,20 @@
+#' Draw a round hole
+#'
+#' Adds a round retinal hole to a fundus drawing. Usually called by
+#' [fundus_image()] for objects with `type = "roundhole"`.
+#'
+#' @param obj A list describing the round hole:
+#'   * `type`: `"roundhole"`.
+#'   * `clock`: position in clock hours, 12 is at the top. Must be a number.
+#'   * `eccentricity`: distance from the centre in SVG units. Required.
+#' @param parent The xml2 node to which the hole is added (modified in place).
+#' @examples
+#' hole1 <- list(type = "roundhole", clock = 6, eccentricity = 100)
+#' svg <- fundus_image("OD", list(hole1))
+#' @export
 roundhole <- function(obj, parent) {
   clock <- 30 * (obj$clock - 3) + 90
-  ecc <- obj$ecc
+  ecc <- obj$eccentricity
 
   # Transformationen analog zu rotateElement $ translateElement
   transform_str <- glue::glue("rotate({clock} 200 200) translate(0 -{ecc})")
