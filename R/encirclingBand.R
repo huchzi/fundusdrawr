@@ -1,5 +1,5 @@
 encirclingBand <- function(obj, parent) {
-  xml_add_child(parent,
+  xml2::xml_add_child(parent,
     "circle",
     cx = 200,
     cy = 200,

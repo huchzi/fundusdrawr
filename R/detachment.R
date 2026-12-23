@@ -11,19 +11,19 @@ clock_to_rad <- function(clock) {
 detachment <- function(obj, radius = 10, clip = TRUE, parent) {
   item <- obj$path
   if (!is.data.frame(item)) {
-    xml_add_child(parent, "g")
+    xml2::xml_add_child(parent, "g")
     return()
   }
 
   if (nrow(item) == 0) {
-    xml_add_child(parent, "g")
+    xml2::xml_add_child(parent, "g")
     return()
   }
 
   if (is.data.frame(item) && nrow(item) == 1) {
     x1 <- item$cx[1]
     y1 <- item$cy[1]
-    new_elem <- xml_add_child(parent,
+    new_elem <- xml2::xml_add_child(parent,
       "circle",
       cx = x1,
       cy = y1,
@@ -38,7 +38,7 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
     y1 <- item$cy[1]
     x2 <- item$cx[2]
     y2 <- item$cy[2]
-    new_elem <- xml_add_child(parent,
+    new_elem <- xml2::xml_add_child(parent,
       "path",
       d = glue::glue("M {x1},{y1} L {x2},{y2} Z"),
       stroke = "blue",
@@ -89,7 +89,7 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
 
   detachments <- xml2::xml_find_first(parent, ".//g[@id='detachments']")
 
-  xml_add_child(detachments,
+  xml2::xml_add_child(detachments,
     "path",
     d = path_string,
     stroke = "blue",

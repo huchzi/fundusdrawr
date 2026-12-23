@@ -5,7 +5,7 @@ roundhole <- function(obj, parent) {
   # Transformationen analog zu rotateElement $ translateElement
   transform_str <- glue::glue("rotate({clock} 200 200) translate(0 -{ecc})")
 
-  xml_add_child(parent,
+  xml2::xml_add_child(parent,
     "circle",
     r = 5,
     cx = "200",
