@@ -12,7 +12,7 @@ add_tear <- function(x, clock, eccentricity = NULL, size = "medium") {
 }
 
 add_detachment <- function(x, from, to) {
-  path <- if (detachment_shape(from, to) == "wedge") {
+  path <- if (detachment_shape(x$eye, from, to) == "wedge") {
     wedge_path(x$eye, from, to)
   } else {
     circle_path(from, to)

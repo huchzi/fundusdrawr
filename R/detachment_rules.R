@@ -3,8 +3,15 @@ clock_span <- function(from, to) {
   if (span == 0) 12 else span
 }
 
-detachment_shape <- function(from, to) {
-  if (clock_span(from, to) > 3) "wedge" else "circle"
+detachment_shape <- function(eye, from, to) {
+  span <- clock_span(from, to)
+  temporal <- if (eye == "OD") 9 else 3
+
+  # Abstand der Sektormitte von der temporalen Horizontalen
+  offset <- (from + span / 2 - temporal + 6) %% 12 - 6
+  limit <- if (abs(offset) <= 1) 4.5 else 3
+
+  if (span > limit) "wedge" else "circle"
 }
 
 # Bogen am äußeren Rand, zurück von to nach from
@@ -45,7 +52,17 @@ circle_path <- function(from, to) {
 }
 
 # Von from gerade zur Papille und weiter nach to
-wedge_path <- function(eye, from, to, n = 15) {
+# Bogen von Punkt 0 nach Punkt 1, in der Mitte nach außen gewölbt
+wedge_leg <- function(x0, y0, x1, y1, bulge = 0.1, n = 15) {
+  t <- seq(0, 1, length.out = n)
+  h <- bulge * 4 * t * (1 - t)      # 0 an den Enden, bulge in der Mitte
+  dx <- x1 - x0
+  dy <- y1 - y0
+  data.frame(cx = x0 + t * dx - h * dy, cy = y0 + t * dy + h * dx)
+}
+
+# Von from gewölbt zur Papille und weiter nach to
+wedge_path <- function(eye, from, to) {
   outer <- outer_arc(from, to)
   if (clock_span(from, to) == 12) return(outer)   # totale Ablatio
 
@@ -54,10 +71,8 @@ wedge_path <- function(eye, from, to, n = 15) {
   ora <- clock_to_xy(c(from, to), ecc_to_radius(120))
 
   rbind(
-    data.frame(cx = seq(ora$x[1], disc_x, length.out = n),
-               cy = seq(ora$y[1], disc_y, length.out = n)),
-    data.frame(cx = seq(disc_x, ora$x[2], length.out = n),
-               cy = seq(disc_y, ora$y[2], length.out = n))[-1, ],
+    wedge_leg(ora$x[1], ora$y[1], disc_x, disc_y),
+    wedge_leg(disc_x, disc_y, ora$x[2], ora$y[2])[-1, ],
     outer
   )
 }

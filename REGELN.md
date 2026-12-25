@@ -37,7 +37,9 @@ Form:
 - Kreis: auf der Kugel durch from und to an der Ora, Zentrum in Sektormitte
   bei Exzentrizität 95 (klinische Skala)
   [Kreis geprüft: 31 periphere Fälle, Median IoU 0,89]
-- Winkel: von from gerade zur Papille und weiter nach to
+- Winkel: von from zur Papille und weiter nach to. Beide Schenkel sind in der
+  Mitte um 10 % ihrer Länge nach außen gewölbt, damit eine Ablatio bis zur
+  temporalen Horizontalen die Makula einschließt
 
 OFFEN: Große Ablatio mit macula_off = nein, dafür passt der Kreis nicht
 

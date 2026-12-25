@@ -1,7 +1,10 @@
-test_that("detachment shape depends on the clock span", {
-  expect_equal(detachment_shape(11, 2), "circle")    # genau 3 h
-  expect_equal(detachment_shape(8, 12), "wedge")     # 4 h
-  expect_equal(detachment_shape(12, 12), "wedge")    # total
+test_that("detachment shape depends on span and side", {
+  expect_equal(detachment_shape("OD", 7, 11), "circle")   # temporal, 4 h
+  expect_equal(detachment_shape("OS", 1, 5), "circle")    # dasselbe links
+  expect_equal(detachment_shape("OS", 7, 11), "wedge")    # links nasal
+  expect_equal(detachment_shape("OD", 5, 9), "wedge")     # bis zur Horizontalen
+  expect_equal(detachment_shape("OD", 6, 12), "wedge")    # temporal, 6 h
+  expect_equal(detachment_shape("OD", 11, 2), "circle")   # 3 h
 })
 
 test_that("eccentricity is converted to the SVG radius", {
@@ -34,4 +37,11 @@ test_that("wedge path runs through the disc", {
   expect_equal(c(od$cx[15], od$cy[15]), c(245, 195))
   expect_equal(c(os$cx[15], os$cy[15]), c(155, 195))
   expect_equal(nrow(wedge_path("OD", 12, 12)), 21)   # total: nur Außenrand
+})
+
+test_that("wedge up to the temporal horizontal includes the macula", {
+  p <- wedge_path("OD", 5, 9)
+  leg <- p[15:29, ]                                  # Papille nach 9 Uhr
+  y <- approx(leg$cx, leg$cy, xout = 202.75)$y       # Grenze auf Höhe der Fovea
+  expect_lt(y, 186)                                  # oberhalb des Makulaflecks
 })
