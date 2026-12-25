@@ -15,6 +15,10 @@
 roundhole <- function(obj, parent) {
   clock <- 30 * (obj$clock - 3) + 90
   ecc <- obj$eccentricity
+  if (is.null(ecc)) {
+    warning("Round hole: eccentricity set to default of 95.")
+    ecc <- 95
+  }
 
   # Transformationen analog zu rotateElement $ translateElement
   transform_str <- glue::glue("rotate({clock} 200 200) translate(0 -{ecc})")

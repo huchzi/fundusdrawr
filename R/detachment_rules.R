@@ -51,7 +51,6 @@ circle_path <- function(from, to) {
   rbind(data.frame(cx = xy$x, cy = xy$y), outer_arc(from, to))
 }
 
-# Von from gerade zur Papille und weiter nach to
 # Bogen von Punkt 0 nach Punkt 1, in der Mitte nach außen gewölbt
 wedge_leg <- function(x0, y0, x1, y1, bulge = 0.1, n = 15) {
   t <- seq(0, 1, length.out = n)

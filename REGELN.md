@@ -24,15 +24,15 @@ Notwendige Parameter:
   (12 Uhrzeiten) [Festlegung]
 
 Optionale Parameter (nicht genannt = null):
-- macula_off: ja/nein
 - bullous: ja/nein
 - Position des verantwortlichen Risses. Sie ändert die Grundform nicht,
   sondern wird für die Lincoff-Regeln gebraucht
 
 Form:
-1. macula_off genannt: ja = Winkel, nein = Kreis
-2. Sonst: bis 3 Uhrzeiten Kreis, darüber Winkel
-3. Ausnahmen: optionale Stützpunkte oder eigenes Muster
+1. Bis 3 Uhrzeiten Kreis, darüber Winkel. Bei temporalen Ablatios
+   Kreis bis 4,5 Uhrzeiten. Temporal heißt: Sektormitte höchstens
+   1 Uhrzeit von der temporalen Horizontalen (OD 9 Uhr, OS 3 Uhr) entfernt
+2. Ausnahmen: optionale Stützpunkte oder eigenes Muster
 
 - Kreis: auf der Kugel durch from und to an der Ora, Zentrum in Sektormitte
   bei Exzentrizität 95 (klinische Skala)
@@ -41,7 +41,7 @@ Form:
   Mitte um 10 % ihrer Länge nach außen gewölbt, damit eine Ablatio bis zur
   temporalen Horizontalen die Makula einschließt
 
-OFFEN: Große Ablatio mit macula_off = nein, dafür passt der Kreis nicht
+Der Makulastatus ist kein Parameter, er ergibt sich aus der Form.
 
 Abgelöste Regeln (nur zum Vergleich):
 - Makula "off", wenn der Sektor die temporale Horizontale enthält (OD 9 Uhr,

@@ -109,14 +109,3 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
     `stroke-linejoin` = "round"
   )
 }
-
-# Helper functions --------------------------------------------------------
-form_obj <- data.frame(
-  n = 1:4,
-  clock = c(10.5, 1.5, 4.5, 7.5),
-  ecc = rep(50, 4)
-)
-
-clock_to_rad <- function(clock) {
-  (clock %% 12) * 30 * pi / 180
-}
