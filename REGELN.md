@@ -18,22 +18,38 @@ Status: [geprüft] = an den bisherigen Zeichnungen getestet, Schwellen aus dense
 - Vorgeschlagene Werte sichtbar markieren, korrigierbar machen
 - Außengrenze der Ablatio liegt jenseits der Ora
 
-## Ablatio (in dieser Reihenfolge)
-Die Reihenfolge als Ganzes ist [ungetestet].
+## Ablatio [ungetestet]
+Notwendige Parameter:
+- from, to: Grenzen an der Ora. Gleiche Werte bedeuten eine totale Ablatio
+  (12 Uhrzeiten) [Festlegung]
 
-1. Grenzen: from, to
-2. Makula: wie diktiert. Sonst "off", wenn der Sektor die temporale
-   Horizontale enthält (OD 9 Uhr, OS 3 Uhr) UND >= 4,5 Uhrzeiten umfasst,
-   sonst "on" [geprüft: 67/76]
-3. Bis zur Papille, wenn: so diktiert ODER Makula off ODER > 5 Uhrzeiten
-   [Schwelle geprüft: 61/76]. Die Fovea muss zum Makulastatus passen.
-4. Sonst peripher: Kreis auf der Kugel durch from und to an der Ora,
-   Zentrum in Sektormitte bei Exzentrizität 95
-   [geprüft: 31 Fälle, Median IoU 0,89]
-5. Ausnahmen: optionale Stützpunkte oder eigenes Muster
+Optionale Parameter (nicht genannt = null):
+- macula_off: ja/nein
+- bullous: ja/nein
+- Position des verantwortlichen Risses. Sie ändert die Grundform nicht,
+  sondern wird für die Lincoff-Regeln gebraucht
+
+Form:
+1. macula_off genannt: ja = Winkel, nein = Kreis
+2. Sonst: bis 3 Uhrzeiten Kreis, darüber Winkel
+3. Ausnahmen: optionale Stützpunkte oder eigenes Muster
+
+- Kreis: auf der Kugel durch from und to an der Ora, Zentrum in Sektormitte
+  bei Exzentrizität 95 (klinische Skala)
+  [Kreis geprüft: 31 periphere Fälle, Median IoU 0,89]
+- Winkel: von from gerade zur Papille und weiter nach to
+
+OFFEN: Große Ablatio mit macula_off = nein, dafür passt der Kreis nicht
+
+Abgelöste Regeln (nur zum Vergleich):
+- Makula "off", wenn der Sektor die temporale Horizontale enthält (OD 9 Uhr,
+  OS 3 Uhr) und >= 4,5 Uhrzeiten umfasst: 67/76
+- Bis zur Papille, wenn so diktiert, Makula off oder > 5 Uhrzeiten: 61/76
 
 ## Lincoff-4-Muster [ungetestet]
-- Riss oben, flache periphere Rinne, bullöse Blase unten
+- Bedingung: Ablatio unten, bullous = ja, Riss oben
+- Darstellung: bullöse Blase unten und anteriorer Anteil (flache periphere
+  Rinne) vom Riss zur Blase
 - Objekte: detachment (Rinne + untere Ablatio), highBullousDetachment, tear
 
 ## Sternfalte (PVR) [ungetestet]

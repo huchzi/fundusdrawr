@@ -14,3 +14,11 @@ xy_to_clock_eccentricity <- function(cx, cy) {
 
   list(clock = clock, eccentricity = eccentricity)
 }
+
+ecc_to_radius <- function(eccentricity) {
+  stats::approx(
+    x = c(0, 90, 120, 150),
+    y = c(0, 95, 142, 190),
+    xout = eccentricity
+  )$y
+}
