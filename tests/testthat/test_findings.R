@@ -19,3 +19,22 @@ test_that("round hole, laser and band are drawn", {
   expect_length(xml2::xml_find_all(svg, "//g[@id='lesions']/circle"), 2)
   expect_length(xml2::xml_find_all(svg, "//g[@id='lesions']/text"), 3)
 })
+
+test_that("times are converted when a finding is added", {
+  x <- fundus("OD") |>
+    add_detachment(from = "11:00", to = "12:30") |>
+    add_laser(clock = c("5:30", "6:00"))
+
+  expect_equal(x$findings[[1]]$to, 12.5)
+  expect_equal(x$findings[[1]]$path, circle_path(11, 12.5))
+  expect_equal(x$findings[[2]]$clock, c(5.5, 6))
+})
+
+test_that("every add function rejects invalid times", {
+  x <- fundus("OD")
+  expect_error(add_tear(x, clock = 0), "^clock must be")
+  expect_error(add_roundhole(x, clock = 0), "^clock must be")
+  expect_error(add_laser(x, clock = c(3, 14)), "^clock must be")
+  expect_error(add_lattice(x, from = 0, to = 2), "^from must be")
+  expect_error(add_detachment(x, from = 11, to = 13), "^to must be")
+})

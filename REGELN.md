@@ -5,7 +5,8 @@ Status: [geprüft] = an den bisherigen Zeichnungen getestet, Schwellen aus dense
         [Festlegung] = Konvention
 
 ## Koordinaten [Festlegung]
-- Uhrzeit (0, 12], 12 oben, Sicht wie beim Untersucher
+- Uhrzeit [1, 13), 12 oben, Sicht wie beim Untersucher
+- Eingabe als "12:30" oder 12.5, gespeichert als Dezimalzahl; im JSON nur "12:30"
 - Exzentrizität: 0 Zentrum, 90 Äquator, 120 Ora, 150 äußerer Rand
 - SVG-Radien: 0 → 0, 90 → 95, 120 → 142, 150 → 190
 - Zentrum (200,200); Papille OD (245,195), OS (155,195)

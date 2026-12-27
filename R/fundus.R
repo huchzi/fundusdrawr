@@ -25,15 +25,70 @@ as_svg <- function(x) {
   fundus_image(x$eye, lapply(x$findings, to_drawing_units))
 }
 
+#' Convert a fundus description to JSON
+#'
+#' The result follows the "Fundus document" schema. Detachments are given as
+#' a boundary path, times as decimal numbers above 0 and up to 12.
+#'
+#' @param x A fundus description created with [fundus()].
+#' @return A character string containing the JSON.
+#' @seealso [as_svg()] to draw the description.
+#' @examples
+#' fundus("OD") |>
+#'   add_tear(clock = "12:30", eccentricity = 100) |>
+#'   as_json()
+#' @export
+as_json <- function(x) {
+  RJSONIO::toJSON(as_document(x))
+}
+
 # Klinische Exzentrizität (Äquator 90, Ora 120) in Radius der Zeichnung
 to_drawing_units <- function(finding) {
   if (!"eccentricity" %in% names(finding)) return(finding)
 
-  if (is.null(finding$eccentricity)) {
+  finding <- fill_eccentricity(finding)
+  finding$eccentricity <- ecc_to_radius(finding$eccentricity)
+  finding
+}
+
+# Fehlende Exzentrizität durch den Äquator ersetzen
+fill_eccentricity <- function(finding) {
+  if ("eccentricity" %in% names(finding) && is.null(finding$eccentricity)) {
     warning(finding$type, ": eccentricity not given, using equator (90).",
             call. = FALSE)
     finding$eccentricity <- 90
   }
-  finding$eccentricity <- ecc_to_radius(finding$eccentricity)
   finding
+}
+
+# Beschreibung als Liste nach dem JSON-Schema (Fundus document)
+as_document <- function(x) {
+  list(eyeSide = x$eye, objects = lapply(x$findings, to_document_object))
+}
+
+to_document_object <- function(finding) {
+  finding <- fill_eccentricity(finding)
+
+  if (finding$type == "detachment") {
+    pos <- xy_to_clock_eccentricity(finding$path$cx, finding$path$cy)
+    path <- polar_path(pos$clock, radius_to_ecc(pos$eccentricity))
+    return(list(type = "detachment", path = path))
+  }
+  if (finding$type == "laser") {
+    path <- polar_path(finding$clock, finding$eccentricity)
+    return(list(type = "laser", path = path))
+  }
+
+  times <- intersect(c("clock", "from", "to"), names(finding))
+  finding[times] <- lapply(finding[times], document_clock)
+  finding
+}
+
+# Punkte als Liste von Uhrzeit und Exzentrizität, wie im JSON-Schema
+polar_path <- function(clock, eccentricity) {
+  Map(
+    function(clock, eccentricity) list(clock = clock, eccentricity = eccentricity),
+    document_clock(clock), round(eccentricity, 1),
+    USE.NAMES = FALSE
+  )
 }

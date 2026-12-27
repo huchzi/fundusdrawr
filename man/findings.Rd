@@ -25,14 +25,15 @@ add_encircling_band(x)
 \arguments{
 \item{x}{A fundus description created with \code{\link[=fundus]{fundus()}}.}
 
-\item{from, to}{Start and end in clock hours, running clockwise. If both are
-equal, the finding covers the whole circumference.}
+\item{from, to}{Start and end as times (see \code{clock}), running clockwise. If
+both are equal, the finding covers the whole circumference.}
 
 \item{eccentricity}{Distance from the centre on a clinical scale: 0 is the
 centre, 90 the equator, 120 the ora serrata. If \code{NULL}, 90 is used with a
 warning.}
 
-\item{clock}{Position in clock hours. \code{add_laser()} accepts several values.}
+\item{clock}{Position as a time, either \code{"12:30"} or \code{12.5}, from 1:00 to
+12:59. \code{add_laser()} accepts several values.}
 
 \item{size}{\code{"small"}, \code{"medium"} or \code{"large"}. \code{"small"} and \code{"medium"}
 currently look the same.}

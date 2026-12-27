@@ -22,3 +22,38 @@ ecc_to_radius <- function(eccentricity) {
     xout = eccentricity
   )$y
 }
+
+
+# Uhrzeit ("12:30" oder 12.5) prüfen und als Dezimalzahl zurückgeben
+parse_clock <- function(clock, arg = "clock") {
+  value <- clock
+  if (is.character(clock)) {
+    # Ungültiges wird NA und unten abgelehnt
+    clock[!grepl("^[0-9]{1,2}(:[0-5][0-9])?$", clock)] <- NA
+    value <- vapply(strsplit(clock, ":"), function(part) {
+      sum(as.numeric(part) / c(1, 60)[seq_along(part)])
+    }, numeric(1))
+  }
+
+  if (!is.numeric(value) || length(value) == 0 || anyNA(value) ||
+      any(value < 1 | value >= 13)) {
+    stop(arg, ' must be between 1:00 and 12:59, e.g. "12:30" or 12.5.',
+         call. = FALSE)
+  }
+  value
+}
+# Umkehrung von ecc_to_radius(); rule = 2 fängt Rundungsfehler am Rand ab
+radius_to_ecc <- function(radius) {
+  stats::approx(
+    x = c(0, 95, 142, 190),
+    y = c(0, 90, 120, 150),
+    xout = radius,
+    rule = 2
+  )$y
+}
+
+# Uhrzeit für das JSON-Schema: (0, 12] statt [1, 13)
+document_clock <- function(clock) {
+  clock <- round(clock, 2) %% 12
+  ifelse(clock == 0, 12, clock)
+}

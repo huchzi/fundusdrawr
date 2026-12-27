@@ -5,9 +5,10 @@
 #' the order in which they are added, detachments always below the others.
 #'
 #' @param x A fundus description created with [fundus()].
-#' @param clock Position in clock hours. `add_laser()` accepts several values.
-#' @param from,to Start and end in clock hours, running clockwise. If both are
-#'   equal, the finding covers the whole circumference.
+#' @param clock Position as a time, either `"12:30"` or `12.5`, from 1:00 to
+#'   12:59. `add_laser()` accepts several values.
+#' @param from,to Start and end as times (see `clock`), running clockwise. If
+#'   both are equal, the finding covers the whole circumference.
 #' @param eccentricity Distance from the centre on a clinical scale: 0 is the
 #'   centre, 90 the equator, 120 the ora serrata. If `NULL`, 90 is used with a
 #'   warning.
@@ -35,18 +36,20 @@ add_finding <- function(x, ...) {
 #' @rdname findings
 #' @export
 add_lattice <- function(x, from, to, eccentricity = NULL) {
-  add_finding(x, type = "lattice", from = from, to = to, eccentricity = eccentricity)
+  add_finding(x, type = "lattice", from = parse_clock(from, "from"),
+              to = parse_clock(to, "to"), eccentricity = eccentricity)
 }
-
 #' @rdname findings
 #' @export
 add_tear <- function(x, clock, eccentricity = NULL, size = "medium") {
-  add_finding(x, type = "tear", clock = clock, eccentricity = eccentricity, size = size)
+  add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity, size = size)
 }
 
 #' @rdname findings
 #' @export
 add_detachment <- function(x, from, to) {
+  from <- parse_clock(from, "from")
+  to <- parse_clock(to, "to")
   path <- if (detachment_shape(x$eye, from, to) == "wedge") {
     wedge_path(x$eye, from, to)
   } else {
@@ -58,13 +61,13 @@ add_detachment <- function(x, from, to) {
 #' @rdname findings
 #' @export
 add_roundhole <- function(x, clock, eccentricity = NULL) {
-  add_finding(x, type = "roundhole", clock = clock, eccentricity = eccentricity)
+  add_finding(x, type = "roundhole", clock = parse_clock(clock), eccentricity = eccentricity)
 }
 
 #' @rdname findings
 #' @export
 add_laser <- function(x, clock, eccentricity = NULL) {
-  add_finding(x, type = "laser", clock = clock, eccentricity = eccentricity)
+  add_finding(x, type = "laser", clock = parse_clock(clock), eccentricity = eccentricity)
 }
 
 #' @rdname findings
