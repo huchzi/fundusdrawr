@@ -31,3 +31,4 @@ with \code{type = "lattice"}.
 lattice1 <- list(type = "lattice", from = 11, to = 2, eccentricity = 95)
 svg <- fundus_image("OD", list(lattice1))
 }
+\keyword{internal}

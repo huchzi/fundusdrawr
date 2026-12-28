@@ -17,7 +17,7 @@
 #' # superotemporal detachment in a right eye
 #' boundary <- data.frame(cx = c(200, 60, 20, 180), cy = c(10, 40, 200, 180))
 #' svg <- fundus_image("OD", list(list(type = "detachment", path = boundary)))
-#' @export
+#' @keywords internal
 detachment <- function(obj, radius = 10, clip = TRUE, parent) {
   item <- obj$path
   if (!is.data.frame(item)) {

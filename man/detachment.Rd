@@ -31,3 +31,4 @@ blue area. Usually called by \code{\link[=fundus_image]{fundus_image()}} for obj
 boundary <- data.frame(cx = c(200, 60, 20, 180), cy = c(10, 40, 200, 180))
 svg <- fundus_image("OD", list(list(type = "detachment", path = boundary)))
 }
+\keyword{internal}

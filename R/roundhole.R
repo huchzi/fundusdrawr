@@ -11,7 +11,7 @@
 #' @examples
 #' hole1 <- list(type = "roundhole", clock = 6, eccentricity = 100)
 #' svg <- fundus_image("OD", list(hole1))
-#' @export
+#' @keywords internal
 roundhole <- function(obj, parent) {
   clock <- 30 * (obj$clock - 3) + 90
   ecc <- obj$eccentricity

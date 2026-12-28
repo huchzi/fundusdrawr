@@ -17,7 +17,7 @@
 #' @examples
 #' lesions <- data.frame(clock = c(1, 1.5, 2), eccentricity = 110)
 #' svg <- fundus_image("OD", list(list(type = "laser", path = lesions)))
-#' @export
+#' @keywords internal
 laser <- function(obj, parent) {
   path <- laser_path(obj)
 

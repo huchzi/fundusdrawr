@@ -16,7 +16,7 @@
 #' @examples
 #' lattice1 <- list(type = "lattice", from = 11, to = 2, eccentricity = 95)
 #' svg <- fundus_image("OD", list(lattice1))
-#' @export
+#' @keywords internal
 lattice <- function(obj, parent) {
   if (is.null(obj$from) || is.null(obj$to)) {
     stop("Lattice requires 'from' and 'to'.")

@@ -42,6 +42,18 @@ parse_clock <- function(clock, arg = "clock") {
   }
   value
 }
+
+# Klinische Exzentrizität prüfen; NULL heißt "nicht genannt"
+check_eccentricity <- function(eccentricity) {
+  if (is.null(eccentricity)) return(NULL)
+  if (!is.numeric(eccentricity) || length(eccentricity) == 0 ||
+      anyNA(eccentricity) || any(eccentricity < 0 | eccentricity > 150)) {
+    stop("eccentricity must be a number from 0 (centre) to 150 (outer edge), ",
+         "or NULL.", call. = FALSE)
+  }
+  eccentricity
+}
+
 # Umkehrung von ecc_to_radius(); rule = 2 fängt Rundungsfehler am Rand ab
 radius_to_ecc <- function(radius) {
   stats::approx(

@@ -99,7 +99,11 @@ fundus_from_list <- function(doc) {
     lattice = add_lattice, laser = add_laser,
     encircling_band = add_encircling_band
   )
-  x <- fundus(doc$eye)
+  eye <- doc[["eye"]]
+  if (!isTRUE(eye %in% c("OD", "OS"))) {
+    stop('"eye" must be "OD" or "OS".', call. = FALSE)
+  }
+  x <- fundus(eye)
   for (finding in doc$findings) {
     add_fun <- add[[finding$type]]
     if (is.null(add_fun)) stop("Unknown finding: ", finding$type, call. = FALSE)

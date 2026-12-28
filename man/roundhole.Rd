@@ -24,3 +24,4 @@ Adds a round retinal hole to a fundus drawing. Usually called by
 hole1 <- list(type = "roundhole", clock = 6, eccentricity = 100)
 svg <- fundus_image("OD", list(hole1))
 }
+\keyword{internal}

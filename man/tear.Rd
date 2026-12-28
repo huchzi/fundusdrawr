@@ -27,3 +27,4 @@ Adds a horseshoe tear to a fundus drawing. Usually called by
 tear1 <- list(type = "tear", clock = 1, eccentricity = 95, size = "large")
 svg <- fundus_image("OD", list(tear1))
 }
+\keyword{internal}

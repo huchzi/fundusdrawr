@@ -38,3 +38,16 @@ test_that("every add function rejects invalid times", {
   expect_error(add_lattice(x, from = 0, to = 2), "^from must be")
   expect_error(add_detachment(x, from = 11, to = 13), "^to must be")
 })
+
+test_that("every add function rejects invalid eccentricities", {
+  x <- fundus("OD")
+  expect_error(add_tear(x, 1, eccentricity = 151), "^eccentricity must be")
+  expect_error(add_roundhole(x, 1, eccentricity = -1), "^eccentricity must be")
+  expect_error(add_laser(x, 1, eccentricity = NA), "^eccentricity must be")
+  expect_error(add_lattice(x, 1, 2, eccentricity = "100"), "^eccentricity must be")
+})
+
+test_that("limits and NULL are valid eccentricities", {
+  expect_equal(check_eccentricity(c(0, 150)), c(0, 150))
+  expect_null(check_eccentricity(NULL))
+})

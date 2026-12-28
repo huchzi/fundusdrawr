@@ -32,3 +32,4 @@ called by \code{\link[=fundus_image]{fundus_image()}} for objects with \code{typ
 lesions <- data.frame(clock = c(1, 1.5, 2), eccentricity = 110)
 svg <- fundus_image("OD", list(list(type = "laser", path = lesions)))
 }
+\keyword{internal}

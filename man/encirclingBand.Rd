@@ -20,3 +20,4 @@ objects with \code{type = "encirclingBand"}.
 \examples{
 svg <- fundus_image("OD", list(list(type = "encirclingBand")))
 }
+\keyword{internal}

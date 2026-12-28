@@ -9,7 +9,7 @@
 #' @param parent The xml2 node to which the band is added (modified in place).
 #' @examples
 #' svg <- fundus_image("OD", list(list(type = "encirclingBand")))
-#' @export
+#' @keywords internal
 encirclingBand <- function(obj, parent) {
   xml2::xml_add_child(parent,
     "circle",

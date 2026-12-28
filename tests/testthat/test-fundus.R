@@ -18,3 +18,23 @@ test_that("as_json returns the findings as JSON", {
   expect_equal(doc$objects[[1]]$clock, 0.5)
   expect_equal(doc$objects[[2]]$path[[1]]$eccentricity, 110)
 })
+
+test_that("fundus_from_list gives the same result as the DSL", {
+  json <- '{"eye": "OS", "findings": [
+    {"type": "detachment", "from": "11:00", "to": "12:30"},
+    {"type": "tear", "clock": "12:15", "eccentricity": null},
+    {"type": "laser", "clock": ["5:30", "6:00"], "eccentricity": 110}
+  ]}'
+  expected <- fundus("OS") |>
+    add_detachment("11:00", "12:30") |>
+    add_tear("12:15") |>
+    add_laser(c("5:30", "6:00"), eccentricity = 110)
+
+  expect_equal(fundus_from_list(RJSONIO::fromJSON(json, simplify = FALSE)), expected)
+})
+
+test_that("fundus_from_list requires a valid eye", {
+  for (doc in list(list(), list(eye = NULL), list(eye = "left"), list(eyeSide = "OS"))) {
+    expect_error(fundus_from_list(doc), "must be")
+  }
+})

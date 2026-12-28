@@ -14,7 +14,7 @@
 #' @examples
 #' tear1 <- list(type = "tear", clock = 1, eccentricity = 95, size = "large")
 #' svg <- fundus_image("OD", list(tear1))
-#' @export
+#' @keywords internal
 
 tear <- function(obj, parent) {
   coords <- tear_coords(obj)

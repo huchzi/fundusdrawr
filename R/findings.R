@@ -36,12 +36,15 @@ add_finding <- function(x, ...) {
 #' @rdname findings
 #' @export
 add_lattice <- function(x, from, to, eccentricity = NULL) {
+  eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "lattice", from = parse_clock(from, "from"),
               to = parse_clock(to, "to"), eccentricity = eccentricity)
 }
+
 #' @rdname findings
 #' @export
 add_tear <- function(x, clock, eccentricity = NULL, size = "medium") {
+  eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity, size = size)
 }
 
@@ -61,12 +64,14 @@ add_detachment <- function(x, from, to) {
 #' @rdname findings
 #' @export
 add_roundhole <- function(x, clock, eccentricity = NULL) {
+  eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "roundhole", clock = parse_clock(clock), eccentricity = eccentricity)
 }
 
 #' @rdname findings
 #' @export
 add_laser <- function(x, clock, eccentricity = NULL) {
+  eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "laser", clock = parse_clock(clock), eccentricity = eccentricity)
 }
 
