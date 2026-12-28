@@ -92,3 +92,21 @@ polar_path <- function(clock, eccentricity) {
     USE.NAMES = FALSE
   )
 }
+
+fundus_from_list <- function(doc) {
+  add <- list(
+    detachment = add_detachment, tear = add_tear, roundhole = add_roundhole,
+    lattice = add_lattice, laser = add_laser,
+    encircling_band = add_encircling_band
+  )
+  x <- fundus(doc$eye)
+  for (finding in doc$findings) {
+    add_fun <- add[[finding$type]]
+    if (is.null(add_fun)) stop("Unknown finding: ", finding$type, call. = FALSE)
+    finding$type <- NULL
+    # null weglassen, damit die Vorgaben der add_-Funktionen gelten
+    arguments <- Filter(Negate(is.null), lapply(finding, unlist))
+    x <- do.call(add_fun, c(list(x), arguments))
+  }
+  x
+}
