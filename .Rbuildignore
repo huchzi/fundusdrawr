@@ -5,3 +5,12 @@
 ^\.positai$
 ^\.claude$
 ^LICENSE\.md$
+^app\.R$
+^CLAUDE\.md$
+^REGELN\.md$
+^rsconnect$
+^\.Renviron$
+^\.Rprofile$
+^inst$
+^R/prompt\.R$
+^R/role\.R$

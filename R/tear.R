@@ -26,7 +26,9 @@ tear <- function(obj, parent) {
   sr <- c(small = 6, medium = 8, large = 15)[[obj$size]]
 
   rotation <- glue::glue("rotate({angle * 180 / pi}, {cx}, {cy})")
-  path_d <- glue::glue("M{cx - sr},{cy} A{gr},{gr} 0 0,0 {cx + sr},{cy} A{sr},{sr} 0 0,1 {cx - sr},{cy} Z")
+  # Um die halbe Tiefe Richtung Ora, damit der Riss mittig auf der Position sitzt
+  y <- cy - sr / 2
+  path_d <- glue::glue("M{cx - sr},{y} A{gr},{gr} 0 0,0 {cx + sr},{y} A{sr},{sr} 0 0,1 {cx - sr},{y} Z")
 
 
   xml2::xml_add_child(parent,
@@ -41,7 +43,7 @@ tear <- function(obj, parent) {
 
 tear_coords <- function(obj) {
   if (is.null(obj$eccentricity)) {
-    warning("Eccentricity not provided. Setting to default of 95°.")
+    warning("Eccentricity not provided. Setting to default of 95.")
     eccentricity <- 95
   } else {
     eccentricity <- obj$eccentricity

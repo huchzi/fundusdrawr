@@ -56,3 +56,12 @@ test_that("add_tear checks the size", {
   expect_equal(add_tear(fundus("OD"), 1)$findings[[1]]$size, "medium")
   expect_error(add_tear(fundus("OD"), 1, size = "huge"), "medium")
 })
+
+test_that("only laser accepts several positions", {
+  x <- fundus("OD")
+  expect_error(add_tear(x, c("1:00", "3:00")), "^clock must be a single")
+  expect_error(add_roundhole(x, 1, eccentricity = c(90, 100)), "^eccentricity must be a single")
+  expect_error(add_lattice(x, c(1, 2), 3), "^from must be a single")
+  expect_error(add_detachment(x, 11, c(1, 2)), "^to must be a single")
+  expect_equal(add_laser(x, c(1, 3))$findings[[1]]$clock, c(1, 3))
+})

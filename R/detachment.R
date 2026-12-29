@@ -68,7 +68,7 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
   points <- item |>
     as.matrix()
   n <- nrow(points)
-  if (n < 3) stop("Mindestens 3 Punkte für geschlossene Kurve nötig")
+  if (n < 3) stop("At least 3 points are needed for a closed curve.")
 
   # Punkte schließen
   points <- rbind(points, points[1, ]) # schließe Pfad

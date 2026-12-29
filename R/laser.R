@@ -86,7 +86,7 @@ laser_path <- function(obj) {
   }
 
   if (is.null(obj$eccentricity) && is.null(obj$ecc)) {
-    warning("Laser: eccentricity set to default of 95°.")
+    warning("Laser: eccentricity set to default of 95.")
     eccentricity <- 95
   } else if (!is.null(obj$eccentricity)) {
     eccentricity <- obj$eccentricity

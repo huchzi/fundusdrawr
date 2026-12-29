@@ -54,6 +54,16 @@ check_eccentricity <- function(eccentricity) {
   eccentricity
 }
 
+# Mehrere Werte ablehnen, z. B. check_single(clock = clock)
+check_single <- function(...) {
+  values <- list(...)
+  for (arg in names(values)) {
+    if (length(values[[arg]]) > 1) {
+      stop(arg, " must be a single value.", call. = FALSE)
+    }
+  }
+}
+
 # Umkehrung von ecc_to_radius(); rule = 2 fängt Rundungsfehler am Rand ab
 radius_to_ecc <- function(radius) {
   stats::approx(

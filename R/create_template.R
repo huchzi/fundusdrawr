@@ -69,7 +69,7 @@ create_template <- function(eye_side = "OD", clip, scale_image = 1, inverted = F
     xml2::xml_add_child(
       control,
       "text",
-      "180° drehen",
+      "180\u00b0 drehen",
       x = 58,
       y = 31,
       fill = "black",

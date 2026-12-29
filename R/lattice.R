@@ -26,7 +26,7 @@ lattice <- function(obj, parent) {
   to <- as.numeric(obj$to)
 
   if (is.null(obj$eccentricity)) {
-    warning("Lattice: eccentricity set to default of 95°.")
+    warning("Lattice: eccentricity set to default of 95.")
     eccentricity <- 95
   } else {
     eccentricity <- as.numeric(obj$eccentricity)

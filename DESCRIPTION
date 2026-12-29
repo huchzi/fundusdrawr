@@ -2,39 +2,25 @@ Package: fundusdrawr
 Type: Package
 Title: Create Ophthalmologic Fundus Drawings
 Version: 0.1.0
-Authors@R: c(
-    person(
-      "Jane", "Doe",
-      email = "jane@example.com",
-      role = c("aut", "cre")
-    )
-  )
+Authors@R:
+        person("Cord", "Huchzermeyer", email = "name@beispiel.de",
+           role = c("aut", "cre"))
 Description: Describes retinal findings such as tears, round holes, lattice
-    degeneration, laser lesions, detachments and encircling bands as simple
-    lists and renders them as standardised fundus drawings in SVG format.
-    Includes a Shiny app for entering findings interactively.
+    degeneration, laser lesions, detachments and encircling bands in clinical
+    terms and renders them as standardised fundus drawings in SVG format.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
-Imports: 
-    ggplot2,
+Depends:
+    R (>= 4.1.0)
+Imports:
     glue,
-    httr,
-    httr2,
-    purrr,
-    rsvg,
-    stringr,
-    shiny,
-    xml2,
-    rmarkdown,
-    knitr,
-    RJSONIO,
     grid,
-    stats
-Suggests: 
+    RJSONIO,
+    rsvg,
+    stats,
+    xml2
+Suggests:
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.0
-Depends: 
-    R (>= 4.4.1)

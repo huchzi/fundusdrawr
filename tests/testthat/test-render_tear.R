@@ -8,7 +8,7 @@ test_that("large tear at 3h", {
   # Check path
   expect_equal(
     xml2::xml_attr(path, "d"),
-    "M280,200 A20,20 0 0,0 310,200 A15,15 0 0,1 280,200 Z"
+    "M280,192.5 A20,20 0 0,0 310,192.5 A15,15 0 0,1 280,192.5 Z"
   )
   # Check rotation
   expect_equal(xml2::xml_attr(path, "transform"), "rotate(90, 295, 200)")

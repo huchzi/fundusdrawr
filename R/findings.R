@@ -35,6 +35,7 @@ add_finding <- function(x, ...) {
 #' @rdname findings
 #' @export
 add_lattice <- function(x, from, to, eccentricity = NULL) {
+  check_single(from = from, to = to, eccentricity = eccentricity)
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "lattice", from = parse_clock(from, "from"),
               to = parse_clock(to, "to"), eccentricity = eccentricity)
@@ -44,6 +45,7 @@ add_lattice <- function(x, from, to, eccentricity = NULL) {
 #' @export
 add_tear <- function(x, clock, eccentricity = NULL,
                      size = c("medium", "small", "large")) {
+  check_single(clock = clock, eccentricity = eccentricity)
   size <- match.arg(size)
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity, size = size)
@@ -52,6 +54,7 @@ add_tear <- function(x, clock, eccentricity = NULL,
 #' @rdname findings
 #' @export
 add_detachment <- function(x, from, to) {
+  check_single(from = from, to = to)
   from <- parse_clock(from, "from")
   to <- parse_clock(to, "to")
   path <- if (detachment_shape(x$eye, from, to) == "wedge") {
@@ -65,6 +68,7 @@ add_detachment <- function(x, from, to) {
 #' @rdname findings
 #' @export
 add_roundhole <- function(x, clock, eccentricity = NULL) {
+  check_single(clock = clock, eccentricity = eccentricity)
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "roundhole", clock = parse_clock(clock), eccentricity = eccentricity)
 }
