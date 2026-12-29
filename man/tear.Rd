@@ -13,8 +13,7 @@ tear(obj, parent)
 \item \code{clock}: position in clock hours, 12 is at the top.
 \item \code{eccentricity}: distance from the centre in SVG units.
 Defaults to 95 (equator) with a warning.
-\item \code{size}: \code{"small"}, \code{"medium"} or \code{"large"}. Required. \code{"small"} and
-\code{"medium"} currently look the same.
+\item \code{size}: \code{"small"}, \code{"medium"} or \code{"large"}. Required.
 }}
 
 \item{parent}{The xml2 node to which the tear is added (modified in place).}

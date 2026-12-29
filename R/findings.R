@@ -12,8 +12,7 @@
 #' @param eccentricity Distance from the centre on a clinical scale: 0 is the
 #'   centre, 90 the equator, 120 the ora serrata. If `NULL`, 90 is used with a
 #'   warning.
-#' @param size `"small"`, `"medium"` or `"large"`. `"small"` and `"medium"`
-#'   currently look the same.
+#' @param size `"small"`, `"medium"` or `"large"`.
 #' @return The fundus description with the finding added.
 #' @seealso [as_svg()] to draw the description.
 #' @examples
@@ -43,7 +42,9 @@ add_lattice <- function(x, from, to, eccentricity = NULL) {
 
 #' @rdname findings
 #' @export
-add_tear <- function(x, clock, eccentricity = NULL, size = "medium") {
+add_tear <- function(x, clock, eccentricity = NULL,
+                     size = c("medium", "small", "large")) {
+  size <- match.arg(size)
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity, size = size)
 }

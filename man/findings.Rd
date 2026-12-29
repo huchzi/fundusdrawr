@@ -12,7 +12,7 @@
 \usage{
 add_lattice(x, from, to, eccentricity = NULL)
 
-add_tear(x, clock, eccentricity = NULL, size = "medium")
+add_tear(x, clock, eccentricity = NULL, size = c("medium", "small", "large"))
 
 add_detachment(x, from, to)
 
@@ -35,8 +35,7 @@ warning.}
 \item{clock}{Position as a time, either \code{"12:30"} or \code{12.5}, from 1:00 to
 12:59. \code{add_laser()} accepts several values.}
 
-\item{size}{\code{"small"}, \code{"medium"} or \code{"large"}. \code{"small"} and \code{"medium"}
-currently look the same.}
+\item{size}{\code{"small"}, \code{"medium"} or \code{"large"}.}
 }
 \value{
 The fundus description with the finding added.

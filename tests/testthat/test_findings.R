@@ -51,3 +51,8 @@ test_that("limits and NULL are valid eccentricities", {
   expect_equal(check_eccentricity(c(0, 150)), c(0, 150))
   expect_null(check_eccentricity(NULL))
 })
+
+test_that("add_tear checks the size", {
+  expect_equal(add_tear(fundus("OD"), 1)$findings[[1]]$size, "medium")
+  expect_error(add_tear(fundus("OD"), 1, size = "huge"), "medium")
+})

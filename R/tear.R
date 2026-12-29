@@ -8,8 +8,7 @@
 #'   * `clock`: position in clock hours, 12 is at the top.
 #'   * `eccentricity`: distance from the centre in SVG units.
 #'     Defaults to 95 (equator) with a warning.
-#'   * `size`: `"small"`, `"medium"` or `"large"`. Required. `"small"` and
-#'     `"medium"` currently look the same.
+#'   * `size`: `"small"`, `"medium"` or `"large"`. Required.
 #' @param parent The xml2 node to which the tear is added (modified in place).
 #' @examples
 #' tear1 <- list(type = "tear", clock = 1, eccentricity = 95, size = "large")
@@ -23,8 +22,8 @@ tear <- function(obj, parent) {
   cy <- coords$cy
   angle <- coords$angle
 
-  gr <- ifelse(obj$size == "large", 20, 12)
-  sr <- ifelse(obj$size == "large", 15, 8)
+  gr <- c(small = 9, medium = 12, large = 20)[[obj$size]]
+  sr <- c(small = 6, medium = 8, large = 15)[[obj$size]]
 
   rotation <- glue::glue("rotate({angle * 180 / pi}, {cx}, {cy})")
   path_d <- glue::glue("M{cx - sr},{cy} A{gr},{gr} 0 0,0 {cx + sr},{cy} A{sr},{sr} 0 0,1 {cx - sr},{cy} Z")
