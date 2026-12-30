@@ -13,7 +13,7 @@
 \alias{add_encircling_band}
 \title{Add findings to a fundus description}
 \usage{
-add_lattice(x, from, to, eccentricity = NULL)
+add_lattice(x, from, to, eccentricity = NULL, surround = NULL)
 
 add_tear(
   x,
@@ -23,7 +23,7 @@ add_tear(
   surround = NULL
 )
 
-add_giant_tear(x, from, to, eccentricity = NULL)
+add_giant_tear(x, from, to, eccentricity = NULL, surround = NULL)
 
 add_detachment(x, from, to, bullous = NULL)
 
@@ -54,15 +54,15 @@ both are equal, the finding covers the whole circumference.}
 centre, 90 the equator, 120 the ora serrata. If \code{NULL}, 90 is used with a
 warning.}
 
+\item{surround}{\code{"laser"} or \code{"cryo"} if the finding is surrounded with
+laser or cryotherapy lesions, \code{NULL} if not stated.}
+
 \item{clock}{Position as a time, either \code{"12:30"} or \code{12.5}, from 1:00 to
 12:59. \code{add_laser()}, \code{add_cryo()} and \code{add_star_fold()} accept several
 values. \code{add_star_fold()} takes either \code{clock} or \code{from} and \code{to}, which
 give about one fold per clock hour.}
 
 \item{size}{\code{"small"}, \code{"medium"} or \code{"large"}.}
-
-\item{surround}{\code{"laser"} or \code{"cryo"} if the finding is surrounded with
-laser or cryotherapy lesions, \code{NULL} if not stated.}
 
 \item{bullous}{\code{TRUE} for a bullous detachment, drawn with a dark inner
 edge, \code{FALSE} if not bullous, \code{NULL} if not stated.}

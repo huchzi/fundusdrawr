@@ -36,3 +36,33 @@ test_that("as_json gives the surrounding marks as an object of their own", {
   # erster Herd: 17 Einheiten über dem Riss
   expect_equal(objects[[3]]$path[[1]], list(clock = 12, eccentricity = 100.9))
 })
+
+test_that("lattice is surrounded on all sides, a giant tear only centrally", {
+  radius <- function(type) {
+    marks <- surround_marks(list(type = type, from = 11, to = 1,
+                                 eccentricity = 100, surround = "laser"))
+    round(sqrt((marks$path$cx - 200)^2 + (marks$path$cy - 200)^2))
+  }
+  expect_setequal(radius("lattice"), c(117, 83, 100))
+  expect_equal(sum(radius("lattice") == 100), 2)      # je ein Herd an den Enden
+  expect_setequal(radius("giantTear"), 80)
+})
+
+test_that("surround works for lattice and giant tear from input to JSON", {
+  json <- '{"eye": "OD", "findings": [
+    {"type": "lattice", "from": "5:00", "to": "7:00", "eccentricity": 90,
+     "surround": "laser"},
+    {"type": "giant_tear", "from": "10:00", "to": "2:00", "eccentricity": 110,
+     "surround": "cryo"}
+  ]}'
+  x <- fundus_from_list(RJSONIO::fromJSON(json, simplify = FALSE))
+  svg <- xml2::xml_ns_strip(xml2::read_xml(as_svg(x)))
+  marks <- xml2::xml_text(xml2::xml_find_all(svg, "//g[@id='lesions']/text"))
+  objects <- as_document(x)$objects
+
+  expect_true(all(c("L", "C") %in% marks))
+  expect_equal(vapply(objects, `[[`, "", "type"),
+               c("lattice", "giantTear", "laser", "cryo"))
+  expect_named(objects[[1]], c("type", "from", "to", "eccentricity"))
+  expect_error(add_lattice(fundus("OD"), 5, 7, 90, surround = "ice"), "^surround")
+})

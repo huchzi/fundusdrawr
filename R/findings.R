@@ -40,11 +40,12 @@ add_finding <- function(x, ...) {
 
 #' @rdname findings
 #' @export
-add_lattice <- function(x, from, to, eccentricity = NULL) {
+add_lattice <- function(x, from, to, eccentricity = NULL, surround = NULL) {
   check_single(from = from, to = to, eccentricity = eccentricity)
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "lattice", from = parse_clock(from, "from"),
-              to = parse_clock(to, "to"), eccentricity = eccentricity)
+              to = parse_clock(to, "to"), eccentricity = eccentricity,
+              surround = check_surround(surround))
 }
 
 #' @rdname findings
@@ -60,7 +61,7 @@ add_tear <- function(x, clock, eccentricity = NULL,
 
 #' @rdname findings
 #' @export
-add_giant_tear <- function(x, from, to, eccentricity = NULL) {
+add_giant_tear <- function(x, from, to, eccentricity = NULL, surround = NULL) {
   check_single(from = from, to = to, eccentricity = eccentricity)
   eccentricity <- check_eccentricity(eccentricity)
   from <- parse_clock(from, "from")
@@ -69,7 +70,7 @@ add_giant_tear <- function(x, from, to, eccentricity = NULL) {
     warning("A giant tear usually spans at least 3 clock hours.", call. = FALSE)
   }
   add_finding(x, type = "giantTear", from = from, to = to,
-              eccentricity = eccentricity)
+              eccentricity = eccentricity, surround = check_surround(surround))
 }
 
 #' @rdname findings

@@ -72,8 +72,11 @@ Abgelöste Regeln (nur zum Vergleich):
   16 SVG-Einheiten breit, an den Enden spitz
 
 ## Umstellung [ungetestet]
-- Angabe am Riss oder Rundforamen: surround = laser oder cryo
-- Symbol: 8 Herde (L oder C) als Ring um den Befund
+- Angabe an Riss, Rundforamen, Gitter oder Riesenriss: surround = laser oder
+  cryo
+- Gitter: Herde ringsum, Abstand 17. Riesenriss: eine Reihe nur zentral,
+  Abstand 20. Herde untereinander etwa alle 16 SVG-Einheiten
+- Riss und Rundforamen: 8 Herde (L oder C) als Ring um den Befund
 - Abstand in SVG-Einheiten: Riss klein 15, mittel 17, groß 24, Rundforamen 15
   (Median aus 65 einzeln liegenden Defekten der Trainingsdaten)
 - Im JSON ein eigenes laser- oder cryo-Objekt [Festlegung]
