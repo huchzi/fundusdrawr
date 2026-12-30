@@ -4,7 +4,7 @@
 #'
 #' @param eye_side `"OD"` (right eye) or `"OS"` (left eye).
 #' @param objects A list of findings. Each finding is a list whose `type`
-#'   names the drawing function: `"tear"`, `"roundhole"`, `"laser"`,
+#'   names the drawing function: `"tear"`, `"roundhole"`, `"laser"`, `"cryo"`,
 #'   `"lattice"`, `"giantTear"`, `"detachment"` or `"encirclingBand"`. Later findings are
 #'   drawn on top of earlier ones, detachments always below the others.
 #'   Use `list()` for an empty drawing.

@@ -8,6 +8,7 @@
 \alias{add_detachment}
 \alias{add_roundhole}
 \alias{add_laser}
+\alias{add_cryo}
 \alias{add_encircling_band}
 \title{Add findings to a fundus description}
 \usage{
@@ -23,6 +24,8 @@ add_roundhole(x, clock, eccentricity = NULL)
 
 add_laser(x, clock, eccentricity = NULL)
 
+add_cryo(x, clock, eccentricity = NULL)
+
 add_encircling_band(x)
 }
 \arguments{
@@ -36,7 +39,7 @@ centre, 90 the equator, 120 the ora serrata. If \code{NULL}, 90 is used with a
 warning.}
 
 \item{clock}{Position as a time, either \code{"12:30"} or \code{12.5}, from 1:00 to
-12:59. \code{add_laser()} accepts several values.}
+12:59. \code{add_laser()} and \code{add_cryo()} accept several values.}
 
 \item{size}{\code{"small"}, \code{"medium"} or \code{"large"}.}
 

@@ -31,7 +31,7 @@ laser <- function(obj, parent) {
       "L",
       x = as.character(path$cx[i]),
       y = as.character(path$cy[i]),
-      fill = "darkgreen",
+      fill = "green",
       `font-family` = "sans-serif",
       `font-weight` = "bold",
       `font-size` = "14",

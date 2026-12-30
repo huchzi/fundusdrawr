@@ -6,7 +6,7 @@
 #'
 #' @param x A fundus description created with [fundus()].
 #' @param clock Position as a time, either `"12:30"` or `12.5`, from 1:00 to
-#'   12:59. `add_laser()` accepts several values.
+#'   12:59. `add_laser()` and `add_cryo()` accept several values.
 #' @param from,to Start and end as times (see `clock`), running clockwise. If
 #'   both are equal, the finding covers the whole circumference.
 #' @param eccentricity Distance from the centre on a clinical scale: 0 is the
@@ -98,6 +98,13 @@ add_roundhole <- function(x, clock, eccentricity = NULL) {
 add_laser <- function(x, clock, eccentricity = NULL) {
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "laser", clock = parse_clock(clock), eccentricity = eccentricity)
+}
+
+#' @rdname findings
+#' @export
+add_cryo <- function(x, clock, eccentricity = NULL) {
+  eccentricity <- check_eccentricity(eccentricity)
+  add_finding(x, type = "cryo", clock = parse_clock(clock), eccentricity = eccentricity)
 }
 
 #' @rdname findings

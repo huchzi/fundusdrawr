@@ -17,7 +17,7 @@ fundus_image(
 \item{eye_side}{\code{"OD"} (right eye) or \code{"OS"} (left eye).}
 
 \item{objects}{A list of findings. Each finding is a list whose \code{type}
-names the drawing function: \code{"tear"}, \code{"roundhole"}, \code{"laser"},
+names the drawing function: \code{"tear"}, \code{"roundhole"}, \code{"laser"}, \code{"cryo"},
 \code{"lattice"}, \code{"giantTear"}, \code{"detachment"} or \code{"encirclingBand"}. Later findings are
 drawn on top of earlier ones, detachments always below the others.
 Use \code{list()} for an empty drawing.}

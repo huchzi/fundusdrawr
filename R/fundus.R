@@ -77,9 +77,9 @@ to_document_object <- function(finding) {
     type <- if (isTRUE(finding$bullous)) "highBullousDetachment" else "detachment"
     return(list(type = type, path = path))
   }
-  if (finding$type == "laser") {
+  if (finding$type %in% c("laser", "cryo")) {
     path <- polar_path(finding$clock, finding$eccentricity)
-    return(list(type = "laser", path = path))
+    return(list(type = finding$type, path = path))
   }
 
   if (finding$type == "giantTear") {
@@ -107,7 +107,7 @@ fundus_from_list <- function(doc) {
   add <- list(
     detachment = add_detachment, tear = add_tear, roundhole = add_roundhole,
     lattice = add_lattice, laser = add_laser, giant_tear = add_giant_tear,
-    encircling_band = add_encircling_band
+    cryo = add_cryo, encircling_band = add_encircling_band
   )
   eye <- doc[["eye"]]
   if (!isTRUE(eye %in% c("OD", "OS"))) {
