@@ -70,3 +70,22 @@ test_that("as_json gives a giant tear by its centre and extent", {
   expect_equal(object(10, 2)$extent, 4)
   expect_equal(object("11:30", "3:30")$clock, 1.5)
 })
+
+test_that("fundus_from_list reads star folds as positions or range", {
+  json <- '{"eye": "OD", "findings": [
+    {"type": "star_fold", "clock": ["5:00", "6:30"], "eccentricity": 90},
+    {"type": "star_fold", "clock": null, "from": "5:00", "to": "8:00",
+     "eccentricity": null, "size": null}
+  ]}'
+  expected <- fundus("OD") |>
+    add_star_fold(c(5, 6.5), eccentricity = 90) |>
+    add_star_fold(from = 5, to = 8)
+
+  expect_equal(fundus_from_list(RJSONIO::fromJSON(json, simplify = FALSE)), expected)
+})
+
+test_that("as_json leaves out star folds for now", {
+  x <- fundus("OD") |> add_tear(4, eccentricity = 100)
+
+  expect_equal(as_json(add_star_fold(x, 5, eccentricity = 90)), as_json(x))
+})

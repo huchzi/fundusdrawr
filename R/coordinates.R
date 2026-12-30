@@ -79,3 +79,10 @@ document_clock <- function(clock) {
   clock <- round(clock, 2) %% 12
   ifelse(clock == 0, 12, clock)
 }
+
+# Etwa eine Position je Uhrzeit, gleichmäßig von from bis to
+hourly_clocks <- function(from, to) {
+  span <- clock_span(from, to)
+  clock <- seq(from, from + span, length.out = round(span) + 1)
+  unique(round((clock - 1) %% 12 + 1, 4))      # wieder in [1, 13)
+}

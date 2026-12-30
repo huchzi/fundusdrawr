@@ -105,3 +105,17 @@ test_that("add_giant_tear stores and draws the tear, short ones with a warning",
   expect_warning(add_giant_tear(fundus("OD"), 11, 1, 105), "at least 3")
   expect_error(add_giant_tear(fundus("OD"), 0, 3), "^from must be")
 })
+
+test_that("add_star_fold adds one fold per position or clock hour", {
+  clocks <- function(...) {
+    x <- add_star_fold(fundus("OD"), eccentricity = 90, ...)
+    vapply(x$findings, `[[`, numeric(1), "clock")
+  }
+  expect_equal(clocks(c("5:00", "6:30")), c(5, 6.5))
+  expect_equal(clocks(from = 5, to = 8), 5:8)
+  expect_equal(clocks(from = 11, to = 2), c(11, 12, 1, 2))
+  expect_length(clocks(from = 6, to = 6), 12)      # ganzer Umfang
+  expect_error(clocks(), "either clock or")
+  expect_error(clocks(5, from = 5, to = 8), "either clock or")
+  expect_error(clocks(from = 5), "either clock or")
+})

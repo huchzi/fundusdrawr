@@ -23,7 +23,8 @@ fundus <- function(eye = c("OD", "OS")) {
 #' @export
 as_svg <- function(x) {
   findings <- do.call(c, lapply(x$findings, split_total_bullous, eye = x$eye))
-  fundus_image(x$eye, lapply(findings, to_drawing_units))
+  findings <- lapply(findings, to_drawing_units)
+  fundus_image(x$eye, do.call(c, lapply(findings, with_marks)))
 }
 
 #' Convert a fundus description to JSON
@@ -31,6 +32,7 @@ as_svg <- function(x) {
 #' The result follows the "Fundus document" schema. Detachments are given as
 #' a boundary path, bullous ones with the type `"highBullousDetachment"`,
 #' times as decimal numbers above 0 and up to 12.
+#' Star folds are currently left out.
 #'
 #' @param x A fundus description created with [fundus()].
 #' @return A character string containing the JSON.
@@ -65,7 +67,23 @@ fill_eccentricity <- function(finding) {
 
 # Beschreibung als Liste nach dem JSON-Schema (Fundus document)
 as_document <- function(x) {
-  list(eyeSide = x$eye, objects = lapply(x$findings, to_document_object))
+  # Vorläufig ohne starFold, Haskell kennt den Typ noch nicht (siehe CLAUDE.md)
+  findings <- Filter(function(finding) finding$type != "starFold", x$findings)
+  findings <- lapply(findings, fill_eccentricity)
+  surrounded <- Filter(function(finding) !is.null(finding$surround), findings)
+  list(
+    eyeSide = x$eye,
+    objects = c(lapply(findings, to_document_object),
+                lapply(surrounded, marks_object))
+  )
+}
+
+# Herde einer Umstellung als eigenes laser- oder cryo-Objekt
+marks_object <- function(finding) {
+  marks <- surround_marks(to_drawing_units(finding))
+  pos <- xy_to_clock_eccentricity(marks$path$cx, marks$path$cy)
+  list(type = marks$type,
+       path = polar_path(pos$clock, radius_to_ecc(pos$eccentricity)))
 }
 
 to_document_object <- function(finding) {
@@ -89,6 +107,8 @@ to_document_object <- function(finding) {
                 eccentricity = finding$eccentricity, extent = round(extent, 2)))
   }
 
+  finding$surround <- NULL      # Haskell kennt das Feld nicht
+
   times <- intersect(c("clock", "from", "to"), names(finding))
   finding[times] <- lapply(finding[times], document_clock)
   finding
@@ -107,7 +127,8 @@ fundus_from_list <- function(doc) {
   add <- list(
     detachment = add_detachment, tear = add_tear, roundhole = add_roundhole,
     lattice = add_lattice, laser = add_laser, giant_tear = add_giant_tear,
-    cryo = add_cryo, encircling_band = add_encircling_band
+    cryo = add_cryo, star_fold = add_star_fold,
+    encircling_band = add_encircling_band
   )
   eye <- doc[["eye"]]
   if (!isTRUE(eye %in% c("OD", "OS"))) {

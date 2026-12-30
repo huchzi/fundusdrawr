@@ -49,7 +49,8 @@ Form:
   bullöse Ablatios, eine je Quadrant (12-3, 3-6, 6-9 und 9-12 Uhr).
   Ausnahme von der Form: Winkel bis zur Papille, je Seite 0,5 Uhrzeiten
   schmaler als der Quadrant und um 5 % nach außen gewölbt, damit die vier
-  Blasen konvex sind und sich nicht überlappen
+  Blasen konvex sind und sich nicht überlappen. Die Aufteilung gilt nur für die
+  Zeichnung, im JSON bleibt es ein highBullousDetachment [Festlegung]
 
 Der Makulastatus ist kein Parameter, er ergibt sich aus der Form.
 
@@ -70,10 +71,18 @@ Abgelöste Regeln (nur zum Vergleich):
 - Symbol: rote Sichel mit blauem Rand entlang des Umfangs, in der Mitte
   16 SVG-Einheiten breit, an den Enden spitz
 
+## Umstellung [ungetestet]
+- Angabe am Riss oder Rundforamen: surround = laser oder cryo
+- Symbol: 8 Herde (L oder C) als Ring um den Befund
+- Abstand in SVG-Einheiten: Riss klein 15, mittel 17, groß 24, Rundforamen 15
+  (Median aus 65 einzeln liegenden Defekten der Trainingsdaten)
+- Im JSON ein eigenes laser- oder cryo-Objekt [Festlegung]
+
 ## Sternfalte (PVR) [ungetestet]
 - Punktobjekt: clock, eccentricity, size
-- Symbol: 7 gebogene dunkelblaue Strahlen um einen Punkt
-- Bereich "von X bis Y Uhr": mehrere Symbole
+- Symbol: 7 leicht gebogene dunkelgrüne Strahlen um einen Punkt
+- Bereich "von X bis Y Uhr": mehrere Symbole, etwa eines je Uhrzeit,
+  gleichmäßig verteilt, X und Y eingeschlossen (5 bis 8 Uhr: 4 Symbole)
 
 ## Hinweise an den Untersucher [ungetestet]
 Nur warnen, nie selbst einen Befund einzeichnen.

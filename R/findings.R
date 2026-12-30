@@ -6,7 +6,9 @@
 #'
 #' @param x A fundus description created with [fundus()].
 #' @param clock Position as a time, either `"12:30"` or `12.5`, from 1:00 to
-#'   12:59. `add_laser()` and `add_cryo()` accept several values.
+#'   12:59. `add_laser()`, `add_cryo()` and `add_star_fold()` accept several
+#'   values. `add_star_fold()` takes either `clock` or `from` and `to`, which
+#'   give about one fold per clock hour.
 #' @param from,to Start and end as times (see `clock`), running clockwise. If
 #'   both are equal, the finding covers the whole circumference.
 #' @param eccentricity Distance from the centre on a clinical scale: 0 is the
@@ -15,6 +17,8 @@
 #' @param size `"small"`, `"medium"` or `"large"`.
 #' @param bullous `TRUE` for a bullous detachment, drawn with a dark inner
 #'   edge, `FALSE` if not bullous, `NULL` if not stated.
+#' @param surround `"laser"` or `"cryo"` if the finding is surrounded with
+#'   laser or cryotherapy lesions, `NULL` if not stated.
 #' @return The fundus description with the finding added.
 #' @seealso [as_svg()] to draw the description.
 #' @examples
@@ -46,11 +50,12 @@ add_lattice <- function(x, from, to, eccentricity = NULL) {
 #' @rdname findings
 #' @export
 add_tear <- function(x, clock, eccentricity = NULL,
-                     size = c("medium", "small", "large")) {
+                     size = c("medium", "small", "large"), surround = NULL) {
   check_single(clock = clock, eccentricity = eccentricity)
   size <- match.arg(size)
   eccentricity <- check_eccentricity(eccentricity)
-  add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity, size = size)
+  add_finding(x, type = "tear", clock = parse_clock(clock), eccentricity = eccentricity,
+              size = size, surround = check_surround(surround))
 }
 
 #' @rdname findings
@@ -87,10 +92,11 @@ add_detachment <- function(x, from, to, bullous = NULL) {
 
 #' @rdname findings
 #' @export
-add_roundhole <- function(x, clock, eccentricity = NULL) {
+add_roundhole <- function(x, clock, eccentricity = NULL, surround = NULL) {
   check_single(clock = clock, eccentricity = eccentricity)
   eccentricity <- check_eccentricity(eccentricity)
-  add_finding(x, type = "roundhole", clock = parse_clock(clock), eccentricity = eccentricity)
+  add_finding(x, type = "roundhole", clock = parse_clock(clock),
+              eccentricity = eccentricity, surround = check_surround(surround))
 }
 
 #' @rdname findings
@@ -105,6 +111,30 @@ add_laser <- function(x, clock, eccentricity = NULL) {
 add_cryo <- function(x, clock, eccentricity = NULL) {
   eccentricity <- check_eccentricity(eccentricity)
   add_finding(x, type = "cryo", clock = parse_clock(clock), eccentricity = eccentricity)
+}
+
+#' @rdname findings
+#' @export
+add_star_fold <- function(x, clock = NULL, eccentricity = NULL,
+                          size = c("medium", "small", "large"),
+                          from = NULL, to = NULL) {
+  check_single(from = from, to = to, eccentricity = eccentricity)
+  size <- match.arg(size)
+  eccentricity <- check_eccentricity(eccentricity)
+  is_range <- is.null(clock) && !is.null(from) && !is.null(to)
+  if (!is_range && (is.null(clock) || !is.null(from) || !is.null(to))) {
+    stop("Give either clock or both from and to.", call. = FALSE)
+  }
+  clock <- if (is_range) {
+    hourly_clocks(parse_clock(from, "from"), parse_clock(to, "to"))
+  } else {
+    parse_clock(clock)
+  }
+  for (position in clock) {
+    x <- add_finding(x, type = "starFold", clock = position,
+                     eccentricity = eccentricity, size = size)
+  }
+  x
 }
 
 #' @rdname findings
