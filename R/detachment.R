@@ -108,4 +108,36 @@ detachment <- function(obj, radius = 10, clip = TRUE, parent) {
     `fill-opacity` = "1",
     `stroke-linejoin` = "round"
   )
+
+
+  if (isTRUE(obj$bullous)) {
+    # Innere Grenze: Punkte bis zur Ora. Eine totale Ablatio hat keine
+    radius <- sqrt((item$cx - 200)^2 + (item$cy - 200)^2)
+    inner <- item[radius <= ecc_to_radius(120) + 1, ]
+    if (nrow(inner) > 1) {
+      group <- xml2::xml_find_first(parent, ".//g[@id='bullous']")
+      id <- paste0("bullous-", length(xml2::xml_find_all(group, "./polyline")) + 1)
+      bullous_shade(group, inner, path_string, id)
+    }
+  }
+
+}
+
+# Dunkler, weicher Rand der bullösen Ablatio entlang der inneren Grenze.
+# inner: Punkte der Grenze ohne Ora, d: Umriss der Ablatio
+bullous_shade <- function(parent, inner, d, id) {
+  defs <- xml2::xml_add_child(parent, "defs")
+  clip <- xml2::xml_add_child(defs, "clipPath", id = paste0(id, "-clip"))
+  xml2::xml_add_child(clip, "path", d = d)
+  blur <- xml2::xml_add_child(defs, "filter", id = paste0(id, "-blur"),
+                              filterUnits = "userSpaceOnUse", x = 0, y = 0, width = 400, height = 400)
+  xml2::xml_add_child(blur, "feGaussianBlur", stdDeviation = 8)
+
+  xml2::xml_add_child(parent, "polyline",
+                      points = paste(inner$cx, inner$cy, sep = ",", collapse = " "),
+                      fill = "none", stroke = "#000050", `stroke-width` = 24,
+                      `stroke-linecap` = "square", opacity = 0.65,
+                      filter = paste0("url(#", id, "-blur)"),
+                      `clip-path` = paste0("url(#", id, "-clip)")
+  )
 }

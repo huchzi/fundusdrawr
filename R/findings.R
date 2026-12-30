@@ -13,6 +13,8 @@
 #'   centre, 90 the equator, 120 the ora serrata. If `NULL`, 90 is used with a
 #'   warning.
 #' @param size `"small"`, `"medium"` or `"large"`.
+#' @param bullous `TRUE` for a bullous detachment, drawn with a dark inner
+#'   edge, `FALSE` if not bullous, `NULL` if not stated.
 #' @return The fundus description with the finding added.
 #' @seealso [as_svg()] to draw the description.
 #' @examples
@@ -53,8 +55,11 @@ add_tear <- function(x, clock, eccentricity = NULL,
 
 #' @rdname findings
 #' @export
-add_detachment <- function(x, from, to) {
+add_detachment <- function(x, from, to, bullous = NULL) {
   check_single(from = from, to = to)
+  if (!is.null(bullous) && !isTRUE(bullous) && !isFALSE(bullous)) {
+    stop("bullous must be TRUE, FALSE or NULL.", call. = FALSE)
+  }
   from <- parse_clock(from, "from")
   to <- parse_clock(to, "to")
   path <- if (detachment_shape(x$eye, from, to) == "wedge") {
@@ -62,7 +67,8 @@ add_detachment <- function(x, from, to) {
   } else {
     circle_path(from, to)
   }
-  add_finding(x, type = "detachment", from = from, to = to, path = path)
+  add_finding(x, type = "detachment", from = from, to = to, path = path,
+              bullous = bullous)
 }
 
 #' @rdname findings

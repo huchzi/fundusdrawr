@@ -215,6 +215,8 @@ create_template <- function(eye_side = "OD", clip, scale_image = 1, inverted = F
                       opacity = 0.5
                       )
 
+  xml2::xml_add_child(lesions, "g", id = "bullous")
+
   vessels <- xml2::xml_add_child(
     fundus,
     "g",

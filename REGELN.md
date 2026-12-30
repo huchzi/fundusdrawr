@@ -44,6 +44,11 @@ Form:
 - Winkel: von from zur Papille und weiter nach to. Beide Schenkel sind in der
   Mitte um 10 % ihrer Länge nach außen gewölbt, damit eine Ablatio bis zur
   temporalen Horizontalen die Makula einschließt
+- Totale bullöse Ablatio: eine totale, nicht bullöse Ablatio und darüber vier
+  bullöse Ablatios, eine je Quadrant (12-3, 3-6, 6-9 und 9-12 Uhr).
+  Ausnahme von der Form: Winkel bis zur Papille, je Seite 0,5 Uhrzeiten
+  schmaler als der Quadrant und um 5 % nach außen gewölbt, damit die vier
+  Blasen konvex sind und sich nicht überlappen
 
 Der Makulastatus ist kein Parameter, er ergibt sich aus der Form.
 

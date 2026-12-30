@@ -45,3 +45,20 @@ test_that("wedge up to the temporal horizontal includes the macula", {
   y <- approx(leg$cx, leg$cy, xout = 202.75)$y       # Grenze auf Höhe der Fovea
   expect_lt(y, 186)                                  # oberhalb des Makulaflecks
 })
+
+test_that("the four blebs of a total bullous detachment do not overlap", {
+  min_gap <- function(eye) {
+    total <- add_detachment(fundus(eye), 12, 12, bullous = TRUE)$findings[[1]]
+    blebs <- lapply(split_total_bullous(total, eye)[-1], `[[`, "path")
+    disc <- blebs[[1]][15, ]
+    angle <- function(p) atan2(p$cx - disc$cx, disc$cy - p$cy)
+    # a: Schenkel Papille -> to, b: Schenkel from -> Papille der nächsten Blase
+    gaps <- Map(function(a, b) {
+      d <- outer(angle(b[1:14, ]), angle(a[16:29, ]), "-")
+      min(atan2(sin(d), cos(d)))
+    }, blebs, blebs[c(2, 3, 4, 1)])
+    min(unlist(gaps))
+  }
+  expect_gt(min_gap("OD"), 0)
+  expect_gt(min_gap("OS"), 0)
+})

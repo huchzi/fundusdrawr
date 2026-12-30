@@ -38,3 +38,14 @@ test_that("fundus_from_list requires a valid eye", {
     expect_error(fundus_from_list(doc), "must be")
   }
 })
+
+test_that("as_json writes bullous detachments as highBullousDetachment", {
+  type <- function(...) {
+    x <- fundus("OD") |> add_detachment(...)
+    RJSONIO::fromJSON(as_json(x), simplify = FALSE)$objects[[1]]$type
+  }
+  expect_equal(type(4, 8, bullous = TRUE), "highBullousDetachment")
+  expect_equal(type(12, 12, bullous = TRUE), "highBullousDetachment")
+  expect_equal(type(4, 8, bullous = FALSE), "detachment")
+  expect_equal(type(4, 8), "detachment")
+})

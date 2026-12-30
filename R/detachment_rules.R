@@ -61,7 +61,8 @@ wedge_leg <- function(x0, y0, x1, y1, bulge = 0.1, n = 15) {
 }
 
 # Von from gewölbt zur Papille und weiter nach to
-wedge_path <- function(eye, from, to) {
+# bulge = 0: gerade Schenkel, benachbarte Winkel überlappen sich nicht
+wedge_path <- function(eye, from, to, bulge = 0.1) {
   outer <- outer_arc(from, to)
   if (clock_span(from, to) == 12) return(outer)   # totale Ablatio
 
@@ -70,8 +71,24 @@ wedge_path <- function(eye, from, to) {
   ora <- clock_to_xy(c(from, to), ecc_to_radius(120))
 
   rbind(
-    wedge_leg(ora$x[1], ora$y[1], disc_x, disc_y),
-    wedge_leg(disc_x, disc_y, ora$x[2], ora$y[2])[-1, ],
+    wedge_leg(ora$x[1], ora$y[1], disc_x, disc_y, bulge),
+    wedge_leg(disc_x, disc_y, ora$x[2], ora$y[2], bulge)[-1, ],
     outer
   )
+}
+
+# Totale bullöse Ablatio: total, nicht bullös, und vier bullöse Quadranten.
+# Gibt immer eine Liste von Befunden zurück, andere Befunde unverändert
+split_total_bullous <- function(finding, eye) {
+  if (finding$type != "detachment" || !isTRUE(finding$bullous) ||
+      clock_span(finding$from, finding$to) != 12) {
+    return(list(finding))
+  }
+  finding$bullous <- FALSE
+  quadrants <- lapply(c(12, 3, 6, 9), function(from) {
+    list(type = "detachment", bullous = TRUE,
+         # Lücke an der Ora, damit sich die konvexen Blasen nicht überlappen
+         path = wedge_path(eye, from + 0.5, from + 2.5, bulge = 0.05))
+  })
+  c(list(finding), quadrants)
 }

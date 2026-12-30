@@ -22,13 +22,15 @@ fundus <- function(eye = c("OD", "OS")) {
 #' @seealso [fundus_image()] for more drawing options.
 #' @export
 as_svg <- function(x) {
-  fundus_image(x$eye, lapply(x$findings, to_drawing_units))
+  findings <- do.call(c, lapply(x$findings, split_total_bullous, eye = x$eye))
+  fundus_image(x$eye, lapply(findings, to_drawing_units))
 }
 
 #' Convert a fundus description to JSON
 #'
 #' The result follows the "Fundus document" schema. Detachments are given as
-#' a boundary path, times as decimal numbers above 0 and up to 12.
+#' a boundary path, bullous ones with the type `"highBullousDetachment"`,
+#' times as decimal numbers above 0 and up to 12.
 #'
 #' @param x A fundus description created with [fundus()].
 #' @return A character string containing the JSON.
@@ -72,7 +74,8 @@ to_document_object <- function(finding) {
   if (finding$type == "detachment") {
     pos <- xy_to_clock_eccentricity(finding$path$cx, finding$path$cy)
     path <- polar_path(pos$clock, radius_to_ecc(pos$eccentricity))
-    return(list(type = "detachment", path = path))
+    type <- if (isTRUE(finding$bullous)) "highBullousDetachment" else "detachment"
+    return(list(type = type, path = path))
   }
   if (finding$type == "laser") {
     path <- polar_path(finding$clock, finding$eccentricity)

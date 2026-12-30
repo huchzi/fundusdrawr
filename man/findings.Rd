@@ -14,7 +14,7 @@ add_lattice(x, from, to, eccentricity = NULL)
 
 add_tear(x, clock, eccentricity = NULL, size = c("medium", "small", "large"))
 
-add_detachment(x, from, to)
+add_detachment(x, from, to, bullous = NULL)
 
 add_roundhole(x, clock, eccentricity = NULL)
 
@@ -36,6 +36,9 @@ warning.}
 12:59. \code{add_laser()} accepts several values.}
 
 \item{size}{\code{"small"}, \code{"medium"} or \code{"large"}.}
+
+\item{bullous}{\code{TRUE} for a bullous detachment, drawn with a dark inner
+edge, \code{FALSE} if not bullous, \code{NULL} if not stated.}
 }
 \value{
 The fundus description with the finding added.

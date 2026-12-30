@@ -65,3 +65,32 @@ test_that("only laser accepts several positions", {
   expect_error(add_detachment(x, 11, c(1, 2)), "^to must be a single")
   expect_equal(add_laser(x, c(1, 3))$findings[[1]]$clock, c(1, 3))
 })
+
+test_that("a bullous detachment is stored and drawn with a dark edge", {
+  shades <- function(x) {
+    svg <- xml2::xml_ns_strip(xml2::read_xml(as_svg(x)))
+    length(xml2::xml_find_all(svg, "//g[@id='bullous']/polyline"))
+  }
+  x <- fundus("OD")
+  expect_true(add_detachment(x, 4, 8, bullous = TRUE)$findings[[1]]$bullous)
+  expect_equal(shades(add_detachment(x, 4, 8, bullous = TRUE)), 1)
+  expect_equal(shades(add_detachment(x, 4, 8, bullous = FALSE)), 0)
+  expect_equal(shades(add_detachment(x, 4, 8)), 0)
+  expect_error(add_detachment(x, 4, 8, bullous = "ja"), "^bullous must be")
+  expect_error(add_detachment(x, 4, 8, bullous = NA), "^bullous must be")
+})
+
+test_that("a total bullous detachment is drawn as total plus four quadrants", {
+  count <- function(x, path) {
+    svg <- xml2::xml_ns_strip(xml2::read_xml(as_svg(x)))
+    length(xml2::xml_find_all(svg, path))
+  }
+  bullous <- fundus("OD") |> add_detachment(6, 6, bullous = TRUE)
+  flat <- fundus("OD") |> add_detachment(6, 6)
+
+  expect_length(bullous$findings, 1)                 # klinisch ein Befund
+  expect_equal(count(bullous, "//g[@id='detachments']/path"), 5)
+  expect_equal(count(bullous, "//g[@id='bullous']/polyline"), 4)
+  expect_equal(count(flat, "//g[@id='detachments']/path"), 1)
+  expect_equal(count(flat, "//g[@id='bullous']/polyline"), 0)
+})

@@ -31,10 +31,5 @@ Zwei JSON-Formate, nicht austauschbar:
 # Offene Schritte
 1. Neuer LLM-Prompt für fundus_from_list() (prompt.R, role.R verlangen
    noch Geometrie)
-2. Restliche Eingaben prüfen: size, nur ein Wert bei Riss und Rundforamen
-3. DESCRIPTION: Autor, ungenutzte Imports, R >= 4.1 statt 4.4.1;
-   .Rbuildignore: app.R, CLAUDE.md, REGELN.md, rsconnect
-4. devtools::check()
-5. REGELN.md: 'im JSON nur "12:30"' gilt nur für das LLM-JSON
-6. bullous, verantwortlicher Riss, Lincoff 4
-7. App auf die DSL umstellen; Klicks liefern noch Uhrzeiten unter 1
+2. bullous, verantwortlicher Riss, Lincoff 4
+3. App auf die DSL umstellen; Klicks liefern noch Uhrzeiten unter 1
