@@ -82,6 +82,13 @@ to_document_object <- function(finding) {
     return(list(type = "laser", path = path))
   }
 
+  if (finding$type == "giantTear") {
+    extent <- clock_span(finding$from, finding$to)
+    return(list(type = "giantTear",
+                clock = document_clock(finding$from + extent / 2),
+                eccentricity = finding$eccentricity, extent = round(extent, 2)))
+  }
+
   times <- intersect(c("clock", "from", "to"), names(finding))
   finding[times] <- lapply(finding[times], document_clock)
   finding
@@ -99,7 +106,7 @@ polar_path <- function(clock, eccentricity) {
 fundus_from_list <- function(doc) {
   add <- list(
     detachment = add_detachment, tear = add_tear, roundhole = add_roundhole,
-    lattice = add_lattice, laser = add_laser,
+    lattice = add_lattice, laser = add_laser, giant_tear = add_giant_tear,
     encircling_band = add_encircling_band
   )
   eye <- doc[["eye"]]

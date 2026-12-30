@@ -63,6 +63,12 @@ Abgelöste Regeln (nur zum Vergleich):
   Rinne) vom Riss zur Blase
 - Objekte: detachment (Rinne + untere Ablatio), highBullousDetachment, tear
 
+## Riesenriss [ungetestet]
+- Parameter: from, to (im Uhrzeigersinn), eccentricity (Mitte des Risses)
+- Ab 3 Uhrzeiten. Kürzere werden gezeichnet, aber mit Warnung
+- Symbol: rote Sichel mit blauem Rand entlang des Umfangs, in der Mitte
+  16 SVG-Einheiten breit, an den Enden spitz
+
 ## Sternfalte (PVR) [ungetestet]
 - Punktobjekt: clock, eccentricity, size
 - Symbol: 7 gebogene dunkelblaue Strahlen um einen Punkt

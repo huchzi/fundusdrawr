@@ -49,3 +49,24 @@ test_that("as_json writes bullous detachments as highBullousDetachment", {
   expect_equal(type(4, 8, bullous = FALSE), "detachment")
   expect_equal(type(4, 8), "detachment")
 })
+
+test_that("fundus_from_list reads a giant tear", {
+  json <- '{"eye": "OD", "findings": [
+    {"type": "giant_tear", "from": "10:00", "to": "2:00", "eccentricity": 105}
+  ]}'
+  expected <- fundus("OD") |> add_giant_tear(10, 2, eccentricity = 105)
+
+  expect_equal(fundus_from_list(RJSONIO::fromJSON(json, simplify = FALSE)), expected)
+})
+
+test_that("as_json gives a giant tear by its centre and extent", {
+  object <- function(from, to) {
+    x <- fundus("OD") |> add_giant_tear(from, to, eccentricity = 105)
+    RJSONIO::fromJSON(as_json(x), simplify = FALSE)$objects[[1]]
+  }
+  # Der Haskell-Parser erlaubt genau diese Felder
+  expect_setequal(names(object(10, 2)), c("type", "clock", "eccentricity", "extent"))
+  expect_equal(object(10, 2)$clock, 12)
+  expect_equal(object(10, 2)$extent, 4)
+  expect_equal(object("11:30", "3:30")$clock, 1.5)
+})

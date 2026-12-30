@@ -55,6 +55,20 @@ add_tear <- function(x, clock, eccentricity = NULL,
 
 #' @rdname findings
 #' @export
+add_giant_tear <- function(x, from, to, eccentricity = NULL) {
+  check_single(from = from, to = to, eccentricity = eccentricity)
+  eccentricity <- check_eccentricity(eccentricity)
+  from <- parse_clock(from, "from")
+  to <- parse_clock(to, "to")
+  if (round(clock_span(from, to), 2) < 3) {
+    warning("A giant tear usually spans at least 3 clock hours.", call. = FALSE)
+  }
+  add_finding(x, type = "giantTear", from = from, to = to,
+              eccentricity = eccentricity)
+}
+
+#' @rdname findings
+#' @export
 add_detachment <- function(x, from, to, bullous = NULL) {
   check_single(from = from, to = to)
   if (!is.null(bullous) && !isTRUE(bullous) && !isFALSE(bullous)) {

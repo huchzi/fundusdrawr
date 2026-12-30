@@ -94,3 +94,14 @@ test_that("a total bullous detachment is drawn as total plus four quadrants", {
   expect_equal(count(flat, "//g[@id='detachments']/path"), 1)
   expect_equal(count(flat, "//g[@id='bullous']/polyline"), 0)
 })
+
+test_that("add_giant_tear stores and draws the tear, short ones with a warning", {
+  x <- fundus("OD") |> add_giant_tear("10:20", "1:20", eccentricity = 105)
+  svg <- xml2::xml_ns_strip(xml2::read_xml(as_svg(x)))
+
+  expect_equal(x$findings[[1]]$type, "giantTear")
+  expect_length(xml2::xml_find_all(svg, "//g[@id='lesions']/polygon"), 1)
+  expect_silent(add_giant_tear(fundus("OD"), "10:20", "1:20", 105))
+  expect_warning(add_giant_tear(fundus("OD"), 11, 1, 105), "at least 3")
+  expect_error(add_giant_tear(fundus("OD"), 0, 3), "^from must be")
+})

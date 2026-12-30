@@ -2,6 +2,7 @@
 
 export(add_detachment)
 export(add_encircling_band)
+export(add_giant_tear)
 export(add_laser)
 export(add_lattice)
 export(add_roundhole)

@@ -4,6 +4,7 @@
 \alias{findings}
 \alias{add_lattice}
 \alias{add_tear}
+\alias{add_giant_tear}
 \alias{add_detachment}
 \alias{add_roundhole}
 \alias{add_laser}
@@ -13,6 +14,8 @@
 add_lattice(x, from, to, eccentricity = NULL)
 
 add_tear(x, clock, eccentricity = NULL, size = c("medium", "small", "large"))
+
+add_giant_tear(x, from, to, eccentricity = NULL)
 
 add_detachment(x, from, to, bullous = NULL)
 

@@ -14,7 +14,8 @@ A character string containing the JSON.
 }
 \description{
 The result follows the "Fundus document" schema. Detachments are given as
-a boundary path, times as decimal numbers above 0 and up to 12.
+a boundary path, bullous ones with the type \code{"highBullousDetachment"},
+times as decimal numbers above 0 and up to 12.
 }
 \examples{
 fundus("OD") |>
