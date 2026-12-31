@@ -135,6 +135,9 @@ fundus_from_list <- function(doc) {
     stop('"eye" must be "OD" or "OS".', call. = FALSE)
   }
   x <- fundus(eye)
+  for (note in doc$assumptions) {
+    warning("Assumed, please check: ", note, call. = FALSE)
+  }
   for (finding in doc$findings) {
     add_fun <- add[[finding$type]]
     if (is.null(add_fun)) stop("Unknown finding: ", finding$type, call. = FALSE)

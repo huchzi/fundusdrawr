@@ -16,6 +16,7 @@
 
 # Stand (30.12.2026)
 Umgesetzt:
+- Neuer LLM-Prompt für fundus_from_list() (prompt.R, role.R verlangen noch Geometrie)
 - Uhrzeit in add_...(): "12:30" oder 12.5, Bereich [1, 13), parse_clock()
 - Exzentrizität in add_...(): 0 bis 150 oder NULL, check_eccentricity()
 - fundus_from_list(): Liste aus dem LLM-JSON -> add_...(), "eye" ist Pflicht;
@@ -37,11 +38,9 @@ Zwei JSON-Formate, nicht austauschbar:
   Uhrzeit dezimal in (0, 12]
 
 # Offene Schritte
-1. Neuer LLM-Prompt für fundus_from_list() (prompt.R, role.R verlangen
-   noch Geometrie)
-2. Verantwortlicher Riss, Lincoff 4
-3. App auf die DSL umstellen; Klicks liefern noch Uhrzeiten unter 1
-4. as_json() lässt starFold vorläufig bewusst weg, weil das Haskell-Programm
+1. Verantwortlicher Riss, Lincoff 4
+2. App auf die DSL umstellen; Klicks liefern noch Uhrzeiten unter 1
+3. as_json() lässt starFold vorläufig bewusst weg, weil das Haskell-Programm
    den Typ noch nicht kennt. Sobald es ihn einliest: Filter in as_document()
    (fundus.R), den Test "as_json leaves out star folds for now" und den
    Hinweis in der Dokumentation von as_json() entfernen

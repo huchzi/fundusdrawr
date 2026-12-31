@@ -71,6 +71,10 @@ Abgelöste Regeln (nur zum Vergleich):
 - Symbol: rote Sichel mit blauem Rand entlang des Umfangs, in der Mitte
   16 SVG-Einheiten breit, an den Enden spitz
 
+## Gitter ohne genannte Ausdehnung [ungetestet]
+- Riss oder Rundforamen auf einem Gitter: Gitter je 1 Uhrzeit zu beiden
+  Seiten, gleiche Exzentrizität, als Annahme gemeldet (assumptions)
+
 ## Umstellung [ungetestet]
 - Angabe an Riss, Rundforamen, Gitter oder Riesenriss: surround = laser oder
   cryo

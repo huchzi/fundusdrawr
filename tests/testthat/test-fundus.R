@@ -89,3 +89,16 @@ test_that("as_json leaves out star folds for now", {
 
   expect_equal(as_json(add_star_fold(x, 5, eccentricity = 90)), as_json(x))
 })
+
+test_that("fundus_from_list reports assumptions as warnings", {
+  read <- function(assumptions) {
+    json <- paste0('{"eye": "OD", "findings": [
+      {"type": "lattice", "from": "11:30", "to": "1:30", "eccentricity": 100},
+      {"type": "tear", "clock": "12:30", "eccentricity": 100}
+    ], "assumptions": ', assumptions, '}')
+    fundus_from_list(RJSONIO::fromJSON(json, simplify = FALSE))
+  }
+  expect_warning(read('["lattice 11:30-1:30, extent not stated"]'), "11:30-1:30")
+  expect_silent(read("[]"))
+  expect_silent(read("null"))
+})
